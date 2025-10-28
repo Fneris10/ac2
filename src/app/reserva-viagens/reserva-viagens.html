@@ -1,0 +1,67 @@
+<div class="container">
+  <h2>Reserva de Viagem</h2>
+
+  <form [formGroup]="reservaForm" (ngSubmit)="onSubmit()">
+
+    <!-- DESTINO -->
+    <div class="form-group">
+      <label>Destino:</label>
+      <select formControlName="destino" [ngClass]="{'is-invalid': f['destino'].invalid && f['destino'].touched}">
+        <option value="">Selecione um destino</option>
+        <option *ngFor="let d of destinos" [value]="d">{{ d }}</option>
+      </select>
+      <div class="erro" *ngIf="f['destino'].invalid && f['destino'].touched">
+        Selecione um destino.
+      </div>
+    </div>
+
+    <!-- DATA DE IDA -->
+    <div class="form-group">
+      <label>Data de Ida:</label>
+      <input type="date" formControlName="dataIda"
+        [ngClass]="{'is-invalid': f['dataIda'].invalid && f['dataIda'].touched}">
+      <div class="erro" *ngIf="f['dataIda'].invalid && f['dataIda'].touched">
+        Data de ida é obrigatória.
+      </div>
+    </div>
+
+    <!-- DATA DE VOLTA -->
+    <div class="form-group">
+      <label>Data de Volta:</label>
+      <input type="date" formControlName="dataVolta"
+        [ngClass]="{'is-invalid': (f['dataVolta'].invalid || reservaForm.hasError('dataInvalida')) && f['dataVolta'].touched}">
+      <div class="erro" *ngIf="f['dataVolta'].invalid && f['dataVolta'].touched">
+        Data de volta é obrigatória.
+      </div>
+      <div class="erro" *ngIf="reservaForm.hasError('dataInvalida') && f['dataVolta'].touched">
+        A data de volta deve ser posterior à data de ida.
+      </div>
+    </div>
+
+    <!-- NÚMERO DE PASSAGEIROS -->
+    <div class="form-group">
+      <label>Número de Passageiros:</label>
+      <input type="number" formControlName="passageiros"
+        [ngClass]="{'is-invalid': f['passageiros'].invalid && f['passageiros'].touched}">
+      <div class="erro" *ngIf="f['passageiros'].errors?.['min'] || f['passageiros'].errors?.['max']">
+        O número de passageiros deve estar entre 1 e 5.
+      </div>
+    </div>
+
+    <!-- EMAIL -->
+    <div class="form-group">
+      <label>E-mail de Contato:</label>
+      <input type="email" formControlName="email"
+        [ngClass]="{'is-invalid': f['email'].invalid && f['email'].touched}">
+      <div class="erro" *ngIf="f['email'].errors?.['required'] && f['email'].touched">
+        Campo obrigatório.
+      </div>
+      <div class="erro" *ngIf="f['email'].errors?.['email'] && f['email'].touched">
+        Insira um e-mail válido.
+      </div>
+    </div>
+
+    <!-- BOTÃO -->
+    <button type="submit" [disabled]="reservaForm.invalid">Enviar Reserva</button>
+  </form>
+</div>
